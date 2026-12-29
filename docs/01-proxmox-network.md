@@ -6,6 +6,7 @@ You will need to create a bootable USB to install Proxmox on your spare computer
 
 <img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/1e2f1d1e-e4a9-40a4-940f-473aaf1f8c81" />
 
-- 
+
+# More coming soon
 
 
