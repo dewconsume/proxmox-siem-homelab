@@ -20,27 +20,37 @@ Anyone trying to break into a SOC analyst, security analyst, or blue-team role w
 
 # Guide
 
-Guide
+Work through these in order. 
 
-Work through these in order. Each one is a standalone page.
-
-#	Step	What you'll do
-1	Proxmox install & isolated lab network	Install the hypervisor, create the air-gapped vmbr1 bridge
-2	Wazuh all-in-one install	Deploy the SIEM, confirm the dashboard loads
-3	Enrolling endpoints	Install the Wazuh agent, triage your first alerts
-4	Metasploitable 2 import & syslog forwarding	Add a vulnerable Linux target that can't run an agent
-5	Attack & detect scenarios	Run attacks from Kali, find them in Wazuh
-
-Example incident reports from my own runs live in incidents/ — use them as a template for documenting yours.
+| # | Step | What you'll do |
+|---|---|---|
+| 1 | [Proxmox install & isolated lab network](docs/01-proxmox-network.md) | Install the hypervisor, create the air-gapped `vmbr1` bridge |
+| 2 | [Wazuh all-in-one install](docs/02-wazuh-install.md) | Deploy the SIEM, confirm the dashboard loads |
+| 3 | [Enrolling endpoints](docs/03-endpoint-agents.md) | Install the Wazuh agent, triage your first alerts |
+| 4 | [Metasploitable 2 import & syslog forwarding](docs/04-metasploitable.md) | Add a vulnerable Linux target that can't run an agent |
+| 5 | [Attack & detect scenarios](docs/05-scenarios.md) | Run attacks from Kali, find them in Wazuh |
 
 # What you'll need
 
 I am using a spare PC I had to host this homelab.
 
-Specs:
+## Hardware
 
-Intel Core i5 10400F
-32GB DDR4
-500GB SATA SSD
+| Component | Spec | Notes |
+|---|---|---|
+| CPU | Intel Core i5-10400F (6c/12t) | Any 4+ core CPU with virtualization support works |
+| RAM | 32 GB DDR4 | 16 GB is a workable minimum if you run VMs one at a time |
+| Storage | 500 GB SATA SSD | 250 GB is enough to start |
+
+You will also need a spare flash drive to install Proxmox on the PC you'll be using.
+
+## Virtual machines
+
+| VM | Role | vCPU | RAM | Network |
+|---|---|---|---|---|
+| Wazuh (Ubuntu 24.04) | SIEM | 4 | 8 GB | vmbr0 + vmbr1 |
+| Kali Linux | Attacker | 2 | 4 GB | vmbr1 |
+| Metasploitable 2 | Vulnerable Linux target | 1 | 512 MB | vmbr1 |
+| Windows (optional) | AD domain controller + workstation | 2 each | 4 GB each | vmbr1 |
 
 
